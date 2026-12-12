@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.5.1] - 2026-12-12
+
 ### Fixed
 
 - `HttpApp::print()` sends an explicit `Status` header under CGI/FastCGI to prevent nginx from turning a 200
