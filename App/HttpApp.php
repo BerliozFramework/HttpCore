@@ -314,6 +314,11 @@ class HttpApp extends AbstractApp implements RequestHandlerInterface
                     header(sprintf('%s: %s', $name, $value), $replace, $head->statusCode);
                 }
             }
+
+            // FastCGI omits Status for 200, so nginx interprets Location alone as a 302 redirect.
+            if (in_array(PHP_SAPI, ['cgi-fcgi', 'fpm-fcgi'], true)) {
+                header('Status:' . strstr($head->statusLine, ' '), true);
+            }
         }
 
         // Print body packets 8K by 8K

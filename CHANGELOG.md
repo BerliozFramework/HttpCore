@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `HttpApp::print()` sends an explicit `Status` header under CGI/FastCGI to prevent nginx from turning a 200
+  response with a `Location` header into a 302 redirect
+- `HttpApp::print()` no longer lets a `Status` header carried by a 200 response replace the HTTP status code
+  under CGI/FastCGI
+
 ## [3.5.0] - 2026-12-01
 
 _No changes in this release._
